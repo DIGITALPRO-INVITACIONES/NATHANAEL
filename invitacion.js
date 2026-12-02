@@ -3,19 +3,9 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- DATOS (edita aquí) ---------- */
-const FECHA = '2026-12-19';  // PROVISIONAL              // ej.: '2026-12-19'  (año-mes-día) — muestra calendario y cuenta regresiva
+const FECHA = '2026-12-12';              // ej.: '2026-12-19'  (año-mes-día) — muestra calendario y cuenta regresiva
 const HORA = '18:30';           // hora de la fiesta
-const HORA_ACTO = '10:00';      // PROVISIONAL: hora del acto en la universidad
-$('#hora-acto').textContent = HORA_ACTO;
 const WHATSAPP = '';           // ej.: '59170000000' — muestra la sección de confirmación
-
-/* ---------- MÚSICA ---------- */
-const music = $('#music'), musicBtn = $('#music-toggle');
-let musicWanted = false;
-const musicState = () => { const on = !music.paused; musicBtn.setAttribute('aria-pressed', String(on)); musicBtn.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música'); };
-music.addEventListener('play', musicState); music.addEventListener('pause', musicState);
-musicBtn.addEventListener('click', () => { if (music.paused) { musicWanted = true; music.play().catch(musicState); } else { musicWanted = false; music.pause(); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); else if (musicWanted) music.play().catch(musicState); });
 
 /* ---------- ANIMACIONES ---------- */
 const animBtn = $('#anim-toggle');
@@ -71,7 +61,6 @@ function confetti() {
 }
 function openInvitation() {
   if (opened) return; opened = true;
-  musicWanted = true; music.play().catch(musicState);
   $('#cover').classList.add('opening'); if (!reduced) setTimeout(confetti, 500);
   setTimeout(() => $('#cover').classList.add('leaving'), reduced ? 50 : 1300);
   setTimeout(() => {
